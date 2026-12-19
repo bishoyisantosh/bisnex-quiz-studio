@@ -1,0 +1,4 @@
+"use strict";
+function parseBank(input){let qs=input.split(/\r?\n/).filter(x=>x.trim()).map((x,i)=>{let a=x.split("|").map(v=>v.trim());if(a.length!==7||a.some(v=>!v)||!["1","2","3","4"].includes(a[5]))throw Error("Check line "+(i+1)+": question | four options | correct number | explanation.");if(new Set(a.slice(1,5).map(v=>v.toLowerCase())).size!==4)throw Error("Use four distinct options on line "+(i+1));return {question:a[0],options:a.slice(1,5),correct:Number(a[5])-1,explanation:a[6]};});if(!qs.length)throw Error("Enter at least one question.");return qs;}
+function shuffle(a,random=Math.random){let b=a.slice();for(let i=b.length-1;i>0;i--){let j=Math.floor(random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;}
+if(typeof module!=="undefined"&&module.exports)module.exports={parseBank,shuffle};
